@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Journal</title>
+    <meta
+      name="description"
+      content="A premium travel journal for mapping countries, bucket-list destinations, routes, and shared adventures."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>Atlas Journal</strong>
+          <small>Travel archive for modern explorers</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview" data-nav-link>Overview</a>
+        <a href="#atlas" data-nav-link>Atlas</a>
+        <a href="#experiences" data-nav-link>Experiences</a>
+        <a href="#friends" data-nav-link>Adding friends</a>
+      </nav>
+
+      <a class="nav-pill" href="#friends">Open social layer</a>
+    </header>
+
+    <main>
+      <section class="hero section" id="overview" data-section="overview">
+        <div class="section-copy hero-copy">
+          <p class="eyebrow">Curated travel intelligence</p>
+          <h1>Record every country, every route, and every story worth revisiting.</h1>
+          <p class="lede">
+            Atlas Journal blends a premium travel diary with a living bucket list. Track where
+            you have been, spotlight what is next, and dive into the routes, photos, and moments
+            that made each trip unforgettable.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#atlas">Explore the atlas</a>
+            <a class="button button-secondary" href="#experiences">Review top trips</a>
+          </div>
+        </div>
+
+        <div class="hero-panel glass-card">
+          <div class="hero-panel-top">
+            <p>Travel pulse</p>
+            <span>Live prototype</span>
+          </div>
+
+          <div class="stat-grid" id="stat-grid"></div>
+
+          <div class="preview-strip">
+            <div>
+              <span class="preview-label">Most revisited feeling</span>
+              <strong>Slow mornings + scenic train windows</strong>
+            </div>
+            <div>
+              <span class="preview-label">Next bucket-list jump</span>
+              <strong>New Zealand fjords in late spring</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section atlas-section" id="atlas" data-section="atlas">
+        <div class="section-header">
+          <div class="section-copy">
+            <p class="eyebrow">Map layer one</p>
+            <h2>Country footprint and next destinations</h2>
+            <p class="lede">
+              One world view for the places already explored and the countries waiting on the
+              bucket list.
+            </p>
+          </div>
+        </div>
+
+        <div class="atlas-layout">
+          <article class="glass-card panel world-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Travel atlas</p>
+                <h3>Visited countries vs. bucket list</h3>
+              </div>
+              <div class="legend">
+                <span><i class="legend-dot visited"></i>Visited</span>
+                <span><i class="legend-dot bucket"></i>Bucket list</span>
+                <span><i class="legend-dot base"></i>Other</span>
+              </div>
+            </div>
+
+            <div id="world-map" class="map-frame" aria-label="World travel map"></div>
+            <p class="map-caption" id="world-map-caption">
+              Hover over a highlighted country to inspect your footprint.
+            </p>
+          </article>
+
+          <aside class="glass-card panel atlas-sidebar">
+            <article class="travel-progress-card" aria-label="Travel progress">
+              <div class="travel-progress-header">
+                <div>
+                  <p class="panel-kicker">Travel progress</p>
+                  <h3>Global footprint</h3>
+                </div>
+                <div class="travel-progress-orbit" aria-hidden="true">
+                  <span></span>
+                </div>
+              </div>
+
+              <div class="travel-progress-metric">
+                <strong id="travel-progress-fraction">0 / 195</strong>
+                <span id="travel-progress-percent">0.0%</span>
+              </div>
+
+              <p class="travel-progress-copy">
+                Countries visited so far across the full 195-country world map.
+              </p>
+
+              <div class="travel-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0">
+                <div class="travel-progress-fill" id="travel-progress-fill"></div>
+              </div>
+
+              <p class="travel-progress-note" id="travel-progress-note">
+                0.0% of the planet has been logged in the archive.
+              </p>
+            </article>
+
+            <div class="split-copy">
+              <div>
+                <p class="panel-kicker">Visited</p>
+                <ul class="country-list" id="visited-list"></ul>
+              </div>
+              <div>
+                <p class="panel-kicker">Up next</p>
+                <ul class="country-list" id="bucket-list"></ul>
+              </div>
+            </div>
+
+            <div class="destination-stack" id="destination-stack"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section experiences-section" id="experiences" data-section="experiences">
+        <div class="section-header">
+          <div class="section-copy">
+            <p class="eyebrow">Map layer two</p>
+            <h2>Top 10 travel experiences</h2>
+            <p class="lede">
+              Select a trip to reveal the route, transport modes, pace, and a visual gallery for
+              that experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="experiences-layout">
+          <aside class="glass-card panel experience-list-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Ranked archive</p>
+                <h3>Top experiences</h3>
+              </div>
+              <span class="soft-badge">10 journeys</span>
+            </div>
+
+            <div class="experience-list" id="experience-list" role="tablist"></div>
+          </aside>
+
+          <article class="glass-card panel detail-panel">
+            <div class="detail-header" id="experience-header"></div>
+
+            <div class="detail-grid">
+              <div class="route-map-panel">
+                <div class="panel-header compact">
+                  <div>
+                    <p class="panel-kicker">Route intelligence</p>
+                    <h3>How the trip unfolded</h3>
+                  </div>
+                  <span class="soft-badge" id="route-badge">Multi-stop</span>
+                </div>
+                <div id="route-map" class="map-frame route-frame" aria-label="Route map"></div>
+              </div>
+
+              <div class="timeline-panel">
+                <div class="panel-header compact">
+                  <div>
+                    <p class="panel-kicker">Movement log</p>
+                    <h3>Transport + moments</h3>
+                  </div>
+                </div>
+                <div id="route-timeline" class="route-timeline"></div>
+              </div>
+            </div>
+
+            <div class="gallery-grid" id="experience-gallery"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section friends-section" id="friends" data-section="friends">
+        <div class="section-header">
+          <div class="section-copy">
+            <p class="eyebrow">Social travel layer</p>
+            <h2>Add friends and compare where everyone wants to go next</h2>
+            <p class="lede">
+              Build a private network of travel friends, inspect their footprint, and see who shares
+              your future destinations.
+            </p>
+          </div>
+        </div>
+
+        <div class="friends-layout">
+          <article class="glass-card panel friend-form-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Adding friends</p>
+                <h3>Create a new travel profile</h3>
+              </div>
+              <span class="soft-badge">Saved locally</span>
+            </div>
+
+            <form class="friend-form" id="friend-form">
+              <label>
+                Name
+                <input type="text" name="name" placeholder="Maya Chen" required />
+              </label>
+
+              <label>
+                Home base
+                <input type="text" name="home" placeholder="Copenhagen" required />
+              </label>
+
+              <label>
+                Visited countries
+                <textarea
+                  name="visited"
+                  rows="3"
+                  placeholder="Japan, Portugal, Mexico"
+                  required
+                ></textarea>
+              </label>
+
+              <label>
+                Bucket list countries
+                <textarea
+                  name="wishlist"
+                  rows="3"
+                  placeholder="Peru, New Zealand, South Africa"
+                  required
+                ></textarea>
+              </label>
+
+              <button class="button button-primary full-width" type="submit">
+                Add friend
+              </button>
+            </form>
+          </article>
+
+          <article class="glass-card panel friend-spotlight-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Friend spotlight</p>
+                <h3 id="friend-name">Select a friend</h3>
+              </div>
+              <span class="soft-badge" id="friend-shared-count">0 shared wishlist stops</span>
+            </div>
+
+            <div class="friend-summary" id="friend-summary"></div>
+            <div id="friend-map" class="map-frame friend-map-frame" aria-label="Friend map"></div>
+          </article>
+        </div>
+
+        <div class="friend-card-grid" id="friend-card-grid"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
